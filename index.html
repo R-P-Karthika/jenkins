@@ -1,1 +1,103 @@
-hi how are you
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hostel Management System</title>
+
+<!-- ✅ SAFE LOGIN CHECK (ADDED) -->
+<script>
+window.onload = function() {
+    if(localStorage.getItem("loggedIn") !== "true") {
+        window.location.href = "login.html";
+    }
+};
+</script>
+
+<!-- LINKED CSS -->
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<h1>Hostel Management System</h1>
+</header>
+
+<nav>
+<button onclick="showSection('students')">Students</button>
+<button onclick="showSection('rooms')">Rooms</button>
+<button onclick="showSection('fees')">Fees</button>
+<button onclick="showSection('complaints')">Complaints</button>
+<button onclick="showSection('mess')">Mess</button>
+<button onclick="showSection('dashboard')">Dashboard</button>
+
+<!-- LOGOUT BUTTON -->
+<button onclick="logout()">Logout</button>
+</nav>
+
+<section id="dashboard" class="active">
+<div class="card">
+<h2>Dashboard</h2>
+<p>Total Students: <span id="totalStudents">0</span></p>
+<p>Total Rooms: <span id="totalRooms">0</span></p>
+</div>
+</section>
+
+<section id="students">
+<div class="card">
+<h2>Add Student</h2>
+<input type="text" id="studentName" placeholder="Name">
+<input type="text" id="studentCourse" placeholder="Course">
+<button class="submit" onclick="addStudent()">Add Student</button>
+<ul id="studentList"></ul>
+</div>
+</section>
+
+<section id="rooms">
+<div class="card">
+<h2>Room Allocation</h2>
+<input type="text" id="roomNumber" placeholder="Room Number">
+<select id="roomType">
+<option>Single</option>
+<option>Double</option>
+<option>Shared</option>
+</select>
+<button class="submit" onclick="addRoom()">Add Room</button>
+<ul id="roomList"></ul>
+</div>
+</section>
+
+<section id="fees">
+<div class="card">
+<h2>Fee Management</h2>
+<input type="text" id="feeStudent" placeholder="Student Name">
+<input type="number" id="feeAmount" placeholder="Amount">
+<button class="submit" onclick="addFee()">Add Payment</button>
+<ul id="feeList"></ul>
+</div>
+</section>
+
+<section id="complaints">
+<div class="card">
+<h2>Complaints</h2>
+<input type="text" id="complaintText" placeholder="Enter complaint">
+<button class="submit" onclick="addComplaint()">Submit</button>
+<ul id="complaintList"></ul>
+</div>
+</section>
+
+<section id="mess">
+<div class="card">
+<h2>Mess Menu</h2>
+<input type="text" id="menuItem" placeholder="Food Item">
+<button class="submit" onclick="addMenu()">Add Item</button>
+<ul id="menuList"></ul>
+</div>
+</section>
+
+<!-- LINKED JS -->
+<script src="script.js"></script>
+
+</body>
+</html>
